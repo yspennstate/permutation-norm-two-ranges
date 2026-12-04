@@ -1,0 +1,1111 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+% Additional macros for this paper.
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\cA}{\mathcal A}
+
+\begin{document}
+
+\title[Mixed norms of a random permutation and a deterministic projection]{A random permutation and a deterministic
+projection with free joint moments whose mixed norm does not concentrate}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60B20, 46L54, 15B52}
+\keywords{strong convergence, random permutation matrices, deterministic matrices, free probability, operator norm}
+
+\begin{abstract}
+Van Handel notes that a counterpart, for random permutation matrices, of the theorems of Male and of Collins and
+Male on the joint strong convergence of random and deterministic matrices remains open. Let $U$ be a uniformly random
+$N\times N$ permutation matrix acting on the orthogonal complement of the constant vector. We construct deterministic
+projections $B_N$ whose relative rank tends to $1/1024$, such that $(U,B_N)$ converges in joint $*$-moments to a free
+pair of a Haar unitary and a projection of trace $1/1024$. For a single projection, strong convergence only means
+that the relative rank converges to a number in $(0,1)$, so $B_N$ converges strongly as well. Yet the norm
+$\|B_NUB_N\|$ is at most $3/7$
+with probability tending to $e^{-1}$, and at least $1-1/\lfloor\sqrt N\rfloor$ with probability tending to
+$1-e^{-1}$. So free joint moments, together with strong convergence of the deterministic input, do not imply
+convergence in probability of the mixed norms. We also give an explicit example in which adding a single rank-one
+projection
+changes the limit law of a mixed norm from the point mass at $0$ to the Bernoulli law with parameter $3/4$. Finally,
+the positive statement does hold once the deterministic matrices are written in an independent Haar-random basis.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $N\ge2$, let $[N]=\{1,\dots,N\}$, let $e_1,\dots,e_N$ be the standard basis of $\mathbb C^N$, and let
+$\one=e_1+\dots+e_N$ be the constant vector. For $A\subseteq[N]$ put $\one_A=\sum_{i\in A}e_i$. We use the inner
+product $\langle x,y\rangle=\sum_i\overline{x_i}y_i$, linear in the second argument. Let $H=\one^\perp$ and
+$n=N-1=\dim H$. Let $\pi$ be a uniformly random permutation of $[N]$, and let $U$ be the permutation matrix with
+$Ue_i=e_{\pi(i)}$. It fixes $\one$ and maps $H$ onto itself. We use the same letter $U$ for its restriction to $H$,
+which is unitary. Unless stated otherwise, operators act on $H$; $\|\cdot\|$ is the operator norm, $\Tr$ the trace
+and $\tr=\frac1n\Tr$ the normalized trace on $H$. For vectors $x,y$ we write $xy^*$ for the rank-one operator
+$v\mapsto\langle y,v\rangle x$. We use the same letter for a subspace and for the orthogonal projection onto it, and
+we write $\ran$ for the range of an operator.
+
+A \emph{$C^*$-probability space} $(\cA,\tau)$ is a unital $C^*$-algebra $\cA$ with a tracial state $\tau$; the trace
+is \emph{faithful} if $\tau(a^*a)>0$ for every $a\ne0$~\cite[Definition~1.1(1)]{CM}. A \emph{Haar
+unitary}~\cite[Definition~1.1(5)]{CM}
+is a unitary $u\in\cA$ with $\tau(u^k)=0$ for every integer $k\ne0$, and freeness is defined as
+in~\cite[Definition~1.1(2)]{CM}. A \emph{$*$-polynomial} in a tuple of variables $x_1,\dots,x_r$ is an element of
+$\mathbb C\langle x_1,\dots,x_r,x_1^*,\dots,x_r^*\rangle$; for operators $X=(X_1,\dots,X_r)$ we write $P(X)$ for the
+operator obtained by substituting $X_i$ and $X_i^*$.
+
+Let $X_N=(X_N^1,\dots,X_N^r)$ be random operators on $H$ and let $x=(x_1,\dots,x_r)$ be a tuple in a
+$C^*$-probability space $(\cA,\tau)$ with faithful trace. We say that $X_N$ \emph{converges in distribution in
+probability} to $x$ if $\tr P(X_N)\to\tau(P(x))$ in probability for every $*$-polynomial $P$. We say that $X_N$
+\emph{converges strongly in probability} to $x$ if, in addition, $\|P(X_N)\|\to\|P(x)\|$ in probability for every
+$*$-polynomial $P$. For deterministic $X_N$ we drop the words ``in probability''. This is the strong convergence in
+distribution of~\cite[Definition~1.1(3)]{CM}. It implies the strong convergence of~\cite[Definition~2.9]{vH}, which
+involves norms only; in~\cite[Definition~2.3]{vH} faithfulness of the trace is part of the definition of a
+$C^*$-probability space.
+
+The limits below do not depend on the space in which the limit tuple is realized. First, since $\tau$ is faithful,
+$\|a\|=\lim_{k\to\infty}\tau((a^*a)^k)^{1/(2k)}$ for every $a\in\cA$~\cite[(1.1)]{CM}. So if tuples $x$ and $x'$,
+in two
+$C^*$-probability spaces with faithful traces, have the same $*$-distribution, then $\|P(x)\|=\|P(x')\|$ for every
+$*$-polynomial $P$. Second, if $u$ is a Haar unitary free from a tuple $a$, then the $*$-distribution of $(u,a)$ is
+determined by that of $a$. Indeed, a mixed moment is the trace of a product of factors taken alternately from the
+$*$-algebra generated by $u$ and the one generated by $a$. Write each factor as its centered part plus its trace and
+expand. The term in which all factors are centered vanishes by freeness. Every other term is a scalar times the
+trace of a product with fewer factors, after adjacent factors from the same algebra are multiplied together.
+Induction on the number of factors finishes the argument. So the numbers $\tau(P(u,a))$
+and $\|P(u,a)\|$ depend only on $P$ and on the $*$-distribution of $a$.
+
+\subsection*{The question}
+Bordenave and Collins~\cite{BC} proved that independent uniformly random permutation matrices, restricted to $H$,
+converge strongly to free Haar unitaries; see~\cite[Theorem~1.4]{vH}. Lovitz and Wu use the matrix-coefficient form
+of this theorem~\cite[Theorem~4.4]{LW} in a construction whose deterministic projection acts as the identity on $H$
+and nontrivially only on another tensor factor~\cite[Section~3.1, (95)]{LW}. For Gaussian matrices more is known.
+Male~\cite{Ma} showed that if deterministic matrices $B_N$ converge strongly to a limit $b$, then independent GUE
+matrices together with $B_N$ converge strongly to a free semicircular family that is free from $b$; see the
+statement in~\cite[Theorem~1.3]{CM} and~\cite[Section~6.8]{vH}. Collins and Male extended this to Haar unitary
+matrices~\cite[Theorem~1.4]{CM}. Van Handel recalls these results in his survey and notes that ``a counterpart of
+this form of strong convergence for random permutation matrices remains open''~\cite[Section~6.8, p.~69]{vH}. He
+does not say which hypotheses on the deterministic matrices such a
+counterpart should assume.
+
+The most literal counterpart fails already at the level of moments. Neagu observes that every permutation matrix $U$
+and every diagonal matrix $D$ satisfy $UDU^*D=DUDU^*$, so a uniform permutation matrix cannot be asymptotically free
+from the constant diagonal matrices~\cite[Section~1]{Ne}. Au, C\'ebron, Dahlqvist, Gabriel and Male prove that
+independent permutation invariant families are asymptotically free with amalgamation over the diagonal
+matrices~\cite[Theorem~1.2]{ACDGM}; van Handel lists this work among the applications that motivate the
+question~\cite[Section~6.8]{vH}. So at the level of moments the diagonal is the source of dependence. For the
+spectrum, Timhadjelt bounds the second largest eigenvalue modulus of sums and convex combinations of a uniform
+permutation matrix and a deterministic matrix with nonnegative entries, sparse rows and columns, and the constant
+vector as an eigenvector, with a positive eigenvalue, of it and of its adjoint, in terms of a limit pair that is free
+with amalgamation over a diagonal algebra~\cite[Theorem~2.1, Lemma~2.1 and (H:1)--(H:3)]{Ti}. The
+remaining question is whether strong convergence of the deterministic input, together with a free limit of the
+joint moments, is enough for the norms. The main result shows that it is not.
+
+\subsection*{Results}
+For $N\ge2$ put
+\[
+m=\lfloor\sqrt N\rfloor,\qquad S=\{1,\dots,m\},\qquad d=\lfloor n/1024\rfloor,
+\]
+and let $E=E_N$ be the space of vectors supported on $S$ with coordinate sum zero. It is a subspace of $H$ of
+dimension $m-1$.
+
+\begin{theorem}\label{thm:main}
+Let $H$, $n$, $U$, $m$, $E$ and $d$ be as above. For every $N$ there is a subspace $R_N\subseteq H$ of dimension
+$d$ with the following properties. Let $B_N$ be the orthogonal projection onto $E+R_N$, and put $X_N=\|B_NUB_N\|$.
+Then $\rank B_N/n\to1/1024$, and
+\[
+\Pp(X_N\le3/7)\longrightarrow e^{-1},\qquad\Pp(X_N\ge1-1/m)\longrightarrow1-e^{-1}\qquad(N\to\infty).
+\]
+Moreover, let $(\cA,\tau)$ be a $C^*$-probability space with faithful trace that contains a Haar unitary $u$ and a
+projection $b$ with $\tau(b)=1/1024$, such that $u$ and $b$ are free. Then:
+\begin{enumerate}
+\item[(a)] $(U,B_N)$ converges in distribution in probability to $(u,b)$;
+\item[(b)] $B_N$ converges strongly to $b$;
+\item[(c)] $(U,R_N)$ converges strongly in probability to $(u,b)$.
+\end{enumerate}
+\end{theorem}
+
+Such a space exists. Lemma~\ref{lem:model} gives an explicit one: the reduced $C^*$-algebra of the free product
+$\mathbb Z*\mathbb Z_{1024}$ with its canonical trace. By the remarks above, the limits in (a)--(c) do not depend on
+the choice of $(\cA,\tau,u,b)$. The proof constructs $R_N$ from one fixed realization, and (a)--(c) then hold for
+every realization. Both $B_N$ and $R_N$ annihilate $\one$. If one extends $B_N$ by zero on $\one$ to an $N\times N$
+matrix, then $X_N$ does not change, the normalized traces on $\mathbb C^N$ differ from those on $H$ by $O(1/N)$, and
+statements~(a) and~(b) hold for the $N\times N$ matrices as well.
+
+\begin{corollary}\label{cor:nonconc}
+In the setting of Theorem~\ref{thm:main}, $\|bub\|\le1/4$. The norm $X_N$ does not converge in probability to any
+constant. In particular $(U,B_N)$ does not converge strongly to $(u,b)$, although $(U,R_N)$ does and
+$B_N-R_N$ is a projection of rank at most $m-1$.
+\end{corollary}
+
+The bound $\|bub\|\le1/4$ is all that the argument needs; we do not compute $\|bub\|$.
+
+Two comments on the hypotheses. First, for a single projection, strong convergence carries no information beyond
+the relative rank: by Lemma~\ref{lem:proj}, every sequence of projections whose relative rank tends to some
+$\rho\in(0,1)$ converges strongly. So the content of Theorem~\ref{thm:main} is that the joint moments are free while
+the mixed norm does not concentrate. Second, the example is localized on the diagonal, which is the direction in
+which~\cite{Ne} and~\cite{ACDGM} locate the dependence between permutations and deterministic matrices. Extend $B_N$
+by zero on $\one$ and let $\mathrm{diag}(B_N)$ be its diagonal part in the standard basis. For $i\in S$, the
+diagonal entry is at least $\|Ee_i\|^2=\|e_i-\frac1m\one_S\|^2=1-\frac1m$, because $E\le B_N$. All diagonal entries
+lie in $[0,1]$. Hence $\|\mathrm{diag}(B_N)-\frac1{1024}I\|\to1-\frac1{1024}$, although the average of the
+diagonal entries tends to $1/1024$. This
+suggests asking whether a positive statement holds under an additional delocalization hypothesis on the
+deterministic matrices, for instance that the diagonal part of every fixed $*$-polynomial in them be asymptotically
+scalar in norm. We do not address this question.
+
+The subspace $R_N$ in Theorem~\ref{thm:main} is chosen by an averaging argument and is not explicit. The next
+example is explicit at every $N$. It does not assert a free limit of the moments. It shows that two deterministic
+inputs that differ by a rank-one projection, and that therefore cannot be distinguished by normalized traces, can
+give different limit laws for a mixed norm.
+
+\begin{theorem}\label{thm:rankone}
+Let $N\ge4$, $s=\lfloor N/2\rfloor$ and $\Lambda=\{1,\dots,s\}$. Let $F=F_N$ be the orthogonal projection onto the
+vectors supported on $\Lambda$ with coordinate sum zero, let $e=(e_{N-1}-e_N)/\sqrt2$, and let $F'=F'_N=F+ee^*$.
+Both are orthogonal projections that annihilate $\one$, and we regard them as projections on $H$. Let
+$g(t)=16t(1-t)(t-1/4)$. Then, as $N\to\infty$,
+\[
+\|g(FUFU^*F)\|\longrightarrow0\ \text{in probability},\qquad
+\|g(F'UF'U^*F')\|\Longrightarrow\mathrm{Bernoulli}(3/4),
+\]
+where $\Rightarrow$ denotes convergence in distribution. Moreover, $F_N$ and $F'_N$ both converge strongly to a
+projection of trace $1/2$, and for every $*$-polynomial $P$ in two variables there is a constant $C_P$ such that
+$|\tr P(U,F'_N)-\tr P(U,F_N)|\le C_P/n$ for every permutation $\pi$.
+\end{theorem}
+
+Here $g(FUFU^*F)$ is defined by functional calculus of the self-adjoint operator $FUFU^*F$; it is a $*$-polynomial
+in $U$ and $F$, since $g$ is a polynomial. So the limit law of the norm of a fixed mixed polynomial is not
+determined by the strong limit of the deterministic input together with the normalized mixed traces. The diagonal of
+$F'_N$ is not asymptotically scalar either: its entries are $1-1/s$ on $\Lambda$, $1/2$ at $N-1$ and $N$, and $0$
+elsewhere.
+
+The positive statement does hold when the deterministic matrices are placed in a random basis that is independent of
+the permutation. A \emph{Haar-distributed random unitary} on $H$ is a random unitary whose law is the Haar
+probability measure on the unitary group of $H$.
+
+\begin{proposition}\label{prop:positive}
+Let $q\ge1$. For each $N$ let $A_N=(A_N^1,\dots,A_N^q)$ be deterministic operators on $H$ with
+$\sup_{N,i}\|A_N^i\|<\infty$. Suppose that $A_N$ converges strongly to a tuple $a=(a_1,\dots,a_q)$ in a
+$C^*$-probability space with faithful trace. Let $u$ be a Haar unitary free from $a$, in a $C^*$-probability space
+with faithful trace that contains $a$. Let $V$ be a Haar-distributed random unitary on $H$, independent of $\pi$.
+\begin{enumerate}
+\item[(i)] $(U,VA_NV^*)$ converges strongly in probability to $(u,a)$.
+\item[(ii)] There are deterministic unitaries $V_N$ on $H$ such that $(U,V_NA_NV_N^*)$ converges strongly in
+probability to $(u,a)$.
+\end{enumerate}
+\end{proposition}
+
+Here $VA_NV^*=(VA_N^1V^*,\dots,VA_N^qV^*)$. As in~\cite[Theorem~1.4]{CM}, the existence of a space containing $a$
+and a free Haar unitary is part of the hypotheses. By the remarks above, the limits do not depend on the choice of
+this space. Proposition~\ref{prop:positive} concerns a single permutation. Its proof
+compares $U$, written in a Haar-random basis, with a Haar unitary matrix; it does not provide a common Haar basis for
+several independent permutations.
+
+\subsection*{Relation to earlier work}
+In an earlier paper~\cite{Sh} we answered negatively the question of~\cite[Section~6.5]{vH} on a Ramanujan form of
+strong convergence, which concerns permutation matrices alone: for every $r\ge2$ and every $r$-tuple of $N\times N$
+permutation matrices, some self-adjoint polynomial of degree one has norm on $H$ larger than its free norm by at
+least $1/(4(N-1)^4)$~\cite[Theorem~1.1]{Sh}. The present paper concerns a different problem of the same survey,
+\cite[Section~6.8]{vH}, in which deterministic matrices are adjoined to a random permutation. Its contributions are
+the following. A single permutation and a single deterministic projection, with free joint moments, give a mixed
+norm that exceeds its free value by an amount of order one with probability bounded away from zero
+(Corollary~\ref{cor:nonconc}). This is a failure of concentration, not only of an upper bound: the norm has two
+separated ranges of positive limiting probability (Theorem~\ref{thm:main}). An explicit rank-one change of the
+deterministic input changes the limit law of a mixed norm (Theorem~\ref{thm:rankone}). Finally, in an independent
+Haar-random basis the positive statement holds (Proposition~\ref{prop:positive}). Neither~\cite[Theorem~2.1]{Ti}
+nor the construction of~\cite[Section~3.1]{LW} covers the projections $B_N$, $F_N$ and $F'_N$ of
+Theorems~\ref{thm:main} and~\ref{thm:rankone}: these act on $H$ itself, not on a separate tensor factor, and they
+annihilate $\one$, whereas~\cite[(H:1)]{Ti} requires the constant vector to be an eigenvector with a positive
+eigenvalue.
+
+\subsection*{Idea of the proof}
+The space $E$ has dimension $m-1=O(\sqrt N)$, which is negligible relative to $n$. Adding it to $R_N$ therefore
+changes no normalized trace in the limit. But $E$ is concentrated on few coordinates. If $\pi$ maps some point of
+$S$ into $S$, two normalized centered coordinate vectors in $E$ give a matrix coefficient of $B_NUB_N$ of at least
+$1-1/m$. The number of such points has mean $m^2/N\to1$, and none occurs with probability tending to $e^{-1}$. If no
+point of $S$ is mapped into $S$, then $EUE=0$, and the norm is controlled by the blocks $R_NUR_N$, $ER_N$, $EUR_N$
+and $R_NUE$. For a Haar-random subspace these blocks are small by a net argument. For $R_NUR_N$ we compare $U$, in a
+Haar-random basis, with a Haar unitary matrix, by matching ordered eigenvalues. The same comparison, with the
+theorem of Collins and Male, gives Proposition~\ref{prop:positive} and the strong limit of $(U,R_N)$. An averaging
+argument then fixes a deterministic subspace that keeps all these properties. Theorem~\ref{thm:rankone} rests on an
+exact description of the principal angles between the ranges of $F$ and $UFU^*$.
+
+Section~\ref{sec:prelim} collects general lemmas. Section~\ref{sec:basis} proves Proposition~\ref{prop:positive}.
+Section~\ref{sec:main} proves Theorem~\ref{thm:main} and Corollary~\ref{cor:nonconc}, and
+Section~\ref{sec:rankone} proves Theorem~\ref{thm:rankone}. The symbols are listed in Appendix~\ref{app:symbols}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We write $\Ex$ for expectation. For a complex inner product space $K$ we write $\mathbb S(K)$ for its unit sphere.
+
+\begin{lemma}\label{lem:telescope}
+Let $C\ge1$ and let $X_1,\dots,X_k$ and $Y_1,\dots,Y_k$ be operators on $H$ of norm at most $C$. Then
+\begin{gather*}
+\|X_1\cdots X_k-Y_1\cdots Y_k\|\le C^{k-1}\sum_{j=1}^k\|X_j-Y_j\|,\\
+|\Tr(X_1\cdots X_k)-\Tr(Y_1\cdots Y_k)|\le C^{k-1}\sum_{j=1}^k\rank(X_j-Y_j)\,\|X_j-Y_j\|.
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+We have $X_1\cdots X_k-Y_1\cdots Y_k=\sum_{j=1}^kT_j$ with $T_j=X_1\cdots X_{j-1}(X_j-Y_j)Y_{j+1}\cdots Y_k$. Each
+$T_j$ has norm at most $C^{k-1}\|X_j-Y_j\|$ and rank at most $\rank(X_j-Y_j)$. This gives the first bound. For the
+second, let $T$ be an operator of rank $r$. Choose an orthonormal basis $v_1,\dots,v_n$ of $H$ whose first $r$
+vectors span a space containing $\ran T$. For $i>r$, $Tv_i\in\ran T$ is orthogonal to $v_i$, so
+$\Tr T=\sum_{i\le r}\langle v_i,Tv_i\rangle$ and $|\Tr T|\le r\|T\|$. Apply this to each $T_j$.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+Let $K$ be a complex inner product space of dimension $k\ge2$, let $w$ be a random vector with the uniform
+distribution on $\mathbb S(K)$, and let $y\in\mathbb S(K)$ be fixed. Then for $0\le t\le1$,
+\[
+\Pp(|\langle y,w\rangle|>t)=(1-t^2)^{k-1}\le e^{-t^2(k-1)}.
+\]
+If $V$ is a Haar-distributed random unitary on $K$ and $x\in\mathbb S(K)$ is fixed, then $Vx$ is uniformly
+distributed on $\mathbb S(K)$.
+\end{lemma}
+
+\begin{proof}
+The uniform distribution on $\mathbb S(K)$ is the unique probability measure on $\mathbb S(K)$ invariant under the
+unitary group of $K$. For a fixed unitary $W$, $WV$ is again Haar-distributed, so the law of $Vx$ is invariant, which
+proves the last assertion. Let $g$ be a standard complex Gaussian vector in $K$: in an orthonormal basis
+$y=f_1,f_2,\dots,f_k$ of $K$ its coordinates $g_1,\dots,g_k$ are independent with density $\pi^{-1}e^{-|z|^2}$ on
+$\mathbb C$. The law of $g$ is invariant under unitaries, so $g/\|g\|$ is uniform on $\mathbb S(K)$. The variables
+$|g_j|^2$ are independent exponential variables with mean $1$. Put $X_1=|g_1|^2$ and $\Gamma=\sum_{j\ge2}|g_j|^2$,
+which is independent of $X_1$ and has Laplace transform $\Ex e^{-\lambda\Gamma}=(1+\lambda)^{-(k-1)}$ for
+$\lambda\ge0$. For $t<1$,
+\[
+\Pp(|\langle y,w\rangle|>t)=\Pp\bigl(X_1>t^2(X_1+\Gamma)\bigr)=\Pp\Bigl(X_1>\frac{t^2}{1-t^2}\Gamma\Bigr)
+=\Ex\exp\Bigl(-\frac{t^2}{1-t^2}\Gamma\Bigr)=(1-t^2)^{k-1}.
+\]
+For $t=1$ both sides are $0$. Finally $1-t^2\le e^{-t^2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:net}
+Let $0<\varepsilon<1/2$.
+\begin{enumerate}
+\item[(a)] If $K$ is a complex inner product space of dimension $k\ge1$, there is a set $\mathcal N\subseteq\mathbb
+S(K)$ with at most $(1+2/\varepsilon)^{2k}$ points such that every point of $\mathbb S(K)$ is within distance
+$\varepsilon$ of $\mathcal N$ (an $\varepsilon$-net).
+\item[(b)] Let $T:K_1\to K_2$ be linear and let $\mathcal N_1\subseteq\mathbb S(K_1)$ and $\mathcal
+N_2\subseteq\mathbb S(K_2)$ be $\varepsilon$-nets. Then
+$\|T\|\le(1-2\varepsilon)^{-1}\max\{|\langle y,Tx\rangle|:x\in\mathcal N_1,\ y\in\mathcal N_2\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\mathcal N$ be a maximal subset of $\mathbb S(K)$ whose points are at mutual distance greater than
+$\varepsilon$; by maximality it is an $\varepsilon$-net. Identify $K$ with $\mathbb R^{2k}$. The balls of radius
+$\varepsilon/2$ around the points of $\mathcal N$ are disjoint and lie in the ball of radius $1+\varepsilon/2$
+around $0$. Comparing volumes, $|\mathcal N|(\varepsilon/2)^{2k}\le(1+\varepsilon/2)^{2k}$.
+
+(b) Choose unit vectors $x_0,y_0$ with $|\langle y_0,Tx_0\rangle|=\|T\|$, and net points $x,y$ with
+$\|x-x_0\|\le\varepsilon$ and $\|y-y_0\|\le\varepsilon$. Then
+$|\langle y_0,Tx_0\rangle-\langle y,Tx\rangle|\le|\langle y_0-y,Tx_0\rangle|+|\langle y,T(x_0-x)\rangle|
+\le2\varepsilon\|T\|$, so $|\langle y,Tx\rangle|\ge(1-2\varepsilon)\|T\|$.
+\end{proof}
+
+\begin{lemma}\label{lem:average}
+Let $(\Omega_1,\mu_1)$ be a probability space, let $\Omega_2$ be a finite set with the uniform probability $\mu_2$,
+and let $D:\Omega_1\times\Omega_2\to[0,\infty)$ be bounded and measurable. Put
+$\bar D(\omega_1)=\int D(\omega_1,\omega_2)\,d\mu_2(\omega_2)$ and $\epsilon=\int\bar D\,d\mu_1$. There is
+$\omega_1^0\in\Omega_1$ with $\bar D(\omega_1^0)\le2\epsilon$.
+\end{lemma}
+
+\begin{proof}
+The function $\bar D$ is measurable and nonnegative. If $\epsilon=0$, then $\bar D=0$ almost everywhere, and any
+point where it vanishes works. If $\epsilon>0$, then $\mu_1(\bar D>2\epsilon)\le\epsilon/(2\epsilon)=1/2$ by
+Markov's inequality, so the set where $\bar D\le2\epsilon$ has positive measure.
+\end{proof}
+
+\begin{lemma}\label{lem:proj}
+Let $Q_N$ be orthogonal projections on $H$ with $\rank Q_N/n\to\rho\in(0,1)$. Let $c$ be a projection with
+$\tau(c)=\rho$ in a $C^*$-probability space $(\cA,\tau)$ with faithful trace. Then $Q_N$ converges strongly to $c$.
+Such a pair $(\cA,c)$ exists: take $\cA=\mathbb C^2$, $\tau(z_0,z_1)=(1-\rho)z_0+\rho z_1$ and $c=(0,1)$.
+\end{lemma}
+
+\begin{proof}
+Since $Q_N=Q_N^*=Q_N^2$, every word in $Q_N$ and $Q_N^*$ equals $I$ or $Q_N$. So a $*$-polynomial $P$ in one variable
+satisfies $P(Q_N)=\alpha I+\beta Q_N$, where $\alpha$ is the constant coefficient of $P$ and $\alpha+\beta$ is the
+sum of all its coefficients; the same holds with $c$ in place of $Q_N$. Then $\tr P(Q_N)=\alpha+\beta\rank Q_N/n\to
+\alpha+\beta\rho=\tau(P(c))$. For large $N$, $0<\rank Q_N<n$, so both $0$ and $1$ are eigenvalues of $Q_N$ and
+$\|P(Q_N)\|=\max(|\alpha|,|\alpha+\beta|)$. Since $\tau$ is faithful and $0<\tau(c)<1$, neither $c$ nor $1-c$ is
+zero, so the spectrum of $c$ is $\{0,1\}$ and $\|P(c)\|=\max(|\alpha|,|\alpha+\beta|)$. In the example, $\tau$ is
+faithful because $\rho\in(0,1)$, and $\tau(c)=\rho$.
+\end{proof}
+
+\begin{lemma}\label{lem:model}
+Let $\mathbb G=\mathbb Z*\mathbb Z_{1024}$ be the free product of the infinite cyclic group generated by $\gamma_1$
+and the cyclic group of order $1024$ generated by $\gamma_2$, and let $1_{\mathbb G}$ be its identity. Let
+$\lambda_{\mathbb G}$ be the left regular representation of $\mathbb G$ on $\ell^2(\mathbb G)$, let $\cA$ be the
+reduced $C^*$-algebra of $\mathbb G$, and let $\tau(a)=\langle\delta_{1_{\mathbb G}},a\,\delta_{1_{\mathbb G}}\rangle$
+be its canonical trace. Put
+\[
+u=\lambda_{\mathbb G}(\gamma_1),\qquad b=\frac1{1024}\sum_{j=0}^{1023}\lambda_{\mathbb G}(\gamma_2^j).
+\]
+Then $(\cA,\tau)$ is a $C^*$-probability space with faithful trace, $u$ is a Haar unitary, $b$ is a projection with
+$\tau(b)=1/1024$, and $u$ and $b$ are free.
+\end{lemma}
+
+\begin{proof}
+The group $\mathbb G$ is generated by $\gamma_1$ and $\gamma_2$. By~\cite[Example~2.7]{vH}, $\tau$ is a faithful
+trace on $\cA$, and $\tau(\lambda_{\mathbb G}(\gamma))=1$ if $\gamma=1_{\mathbb G}$ and $0$ otherwise. The operator
+$u$ is unitary, and $\tau(u^j)=\tau(\lambda_{\mathbb G}(\gamma_1^j))=0$ for $j\ne0$. Next,
+$b^*=\frac1{1024}\sum_j\lambda_{\mathbb G}(\gamma_2^{-j})=b$, and
+$b^2=\frac1{1024^2}\sum_{j,l}\lambda_{\mathbb G}(\gamma_2^{j+l})=b$, because each element of $\langle\gamma_2\rangle$
+is $\gamma_2^{j+l}$ for exactly $1024$ pairs $(j,l)$. Only $j=0$ contributes to $\tau(b)$, so $\tau(b)=1/1024$.
+
+The unital $*$-algebra generated by $u$ is $\mathcal B_1=\mathrm{span}\{\lambda_{\mathbb G}(\gamma):
+\gamma\in\langle\gamma_1\rangle\}$. The one generated by $b$ is $\mathrm{span}\{1,b\}$, which lies in
+$\mathcal B_2=\mathrm{span}\{\lambda_{\mathbb G}(\gamma):\gamma\in\langle\gamma_2\rangle\}$. An element
+$\sum_\gamma\alpha_\gamma\lambda_{\mathbb G}(\gamma)$ of $\mathcal B_1$ or $\mathcal B_2$ has trace
+$\alpha_{1_{\mathbb G}}$, so it is centered exactly when it is a combination of $\lambda_{\mathbb G}(\gamma)$ with
+$\gamma\ne1_{\mathbb G}$. Let $a_1,\dots,a_r$ be centered elements, $a_i\in\mathcal B_{j_i}$ with $j_i\ne j_{i+1}$.
+Expanding the product, $a_1\cdots a_r$ is a combination of $\lambda_{\mathbb G}(\gamma'_1\cdots\gamma'_r)$ with
+$\gamma'_i\ne1_{\mathbb G}$ taken alternately from $\langle\gamma_1\rangle$ and $\langle\gamma_2\rangle$. By the
+normal form theorem for free products of groups, such a product $\gamma'_1\cdots\gamma'_r$ is not the identity.
+Hence $\tau(a_1\cdots a_r)=0$. So $\mathcal B_1$ and $\mathcal B_2$ are free, and therefore so are $u$ and $b$.
+\end{proof}
+
+\section{One permutation in a random basis}\label{sec:basis}
+
+Let $X$ be a unitary operator on $H$. Write its eigenvalues, repeated by multiplicity, as
+$e^{i\theta_1},\dots,e^{i\theta_n}$ with $-\pi\le\theta_1\le\dots\le\theta_n<\pi$; these are the \emph{ordered
+eigenangles} of $X$. Let $\Delta_X$ be the diagonal matrix $\mathrm{diag}(e^{i\theta_1},\dots,e^{i\theta_n})$. For
+$-\pi\le t<\pi$ let $\mathcal C_X(t)$ be the number of $k$ with $\theta_k\le t$, and define the \emph{discrepancy}
+\[
+\delta(X)=\sup_{-\pi\le t<\pi}\Bigl|\frac{\mathcal C_X(t)}n-\frac{t+\pi}{2\pi}\Bigr|.
+\]
+
+\begin{lemma}\label{lem:grid}
+Let $\vartheta_k=-\pi+2\pi k/n$. Then $|\theta_k-\vartheta_k|\le2\pi\delta(X)$ for $k=1,\dots,n$.
+\end{lemma}
+
+\begin{proof}
+Write $\delta=\delta(X)$. Since $\theta_1,\dots,\theta_k\le\theta_k$, we have $\mathcal C_X(\theta_k)\ge k$, so
+$k/n\le(\theta_k+\pi)/(2\pi)+\delta$, that is, $\theta_k\ge\vartheta_k-2\pi\delta$. If $\theta_k=-\pi$, then
+$\theta_k\le\vartheta_k$. Otherwise, for $-\pi\le t<\theta_k$ we have $\mathcal C_X(t)\le k-1$, so
+$(t+\pi)/(2\pi)\le(k-1)/n+\delta$. Letting $t\uparrow\theta_k$ gives $\theta_k\le\vartheta_k+2\pi\delta$.
+\end{proof}
+
+\begin{lemma}\label{lem:discU}
+Let $K_\pi$ be the number of cycles of $\pi$. Then $\delta(U)\le(K_\pi+1)/n$ and $\Ex K_\pi=\sum_{j=1}^N1/j$. In
+particular $\delta(U)\to0$ in probability.
+\end{lemma}
+
+\begin{proof}
+Let $(i_1\,i_2\,\cdots\,i_j)$ be a cycle of $\pi$ of length $j$. The span of $e_{i_1},\dots,e_{i_j}$ is invariant
+under $U$, and $U$ acts on it as a cyclic shift, whose eigenvalues are the $j$-th roots of unity, each once. So the
+eigenvalues of $U$ on $\mathbb C^N$ are the union, over the cycles, of these sets of roots. Fix $t\in[-\pi,\pi)$ and
+put $\ell=t+\pi$. The $j$-th roots of unity $e^{i\psi}$ with $-\pi\le\psi\le t$ correspond to the integers $l$ with
+$-j/2\le l\le-j/2+j\ell/(2\pi)$; the interval has length $j\ell/(2\pi)<j$, so distinct integers give distinct roots.
+A closed interval of length $r$ contains $\lfloor r\rfloor$ or $\lfloor r\rfloor+1$ integers. Hence the number of
+such roots differs from $j\ell/(2\pi)$ by at most $1$. Summing over the $K_\pi$ cycles, whose lengths add up to $N$,
+the number $c(t)$ of eigenangles of $U$ on $\mathbb C^N$ in $[-\pi,t]$ satisfies $|c(t)-N\ell/(2\pi)|\le K_\pi$.
+The space $\mathbb C^N$ is the orthogonal sum of $H$ and $\mathbb C\one$, both invariant, and $U\one=\one$. So
+$\mathcal C_U(t)=c(t)-1$ if $t\ge0$ and $\mathcal C_U(t)=c(t)$ if $t<0$. Since $0\le\ell/(2\pi)<1$,
+\[
+|\mathcal C_U(t)-n\ell/(2\pi)|\le|c(t)-N\ell/(2\pi)|+1\le K_\pi+1 .
+\]
+Dividing by $n$ gives the bound on $\delta(U)$.
+
+Let $c_j$ be the number of cycles of length $j$. A cycle of length $j$ is given by $N!/((N-j)!\,j)$ cyclically
+ordered sequences of $j$ distinct points, and $\pi$ contains a given one with probability $(N-j)!/N!$. So $\Ex
+c_j=1/j$ and $\Ex K_\pi=\sum_{j\le N}1/j\le1+\log N$. By Markov's inequality,
+$\Pp(\delta(U)>\varepsilon)\le(2+\log N)/(\varepsilon n)\to0$ for every $\varepsilon>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:discZ}
+Let $Z$ be a Haar-distributed random unitary on $H$. Then $\delta(Z)\to0$ in probability as $N\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathbb T$ be the unit circle, let $\lambda$ be the uniform probability measure on $\mathbb T$, and let
+$\mu=\frac1n\sum_k\delta_{e^{i\phi_k}}$ be the empirical measure of the eigenvalues $e^{i\phi_1},\dots,e^{i\phi_n}$
+of $Z$. For an integer $k\ge1$, Diaconis and Evans~\cite[Theorem~2.1(b)]{DE} give $\Ex|\Tr Z^k|^2=\min(k,n)$. Since
+$\int\zeta^k\,d\mu=\frac1n\Tr Z^k$, $\int\zeta^{-k}\,d\mu=\overline{\frac1n\Tr Z^k}$ and
+$\int\zeta^{\pm k}\,d\lambda=0$,
+\[
+\Ex\Bigl|\int\zeta^{\pm k}\,d\mu-\int\zeta^{\pm k}\,d\lambda\Bigr|\le\frac{\sqrt{\min(k,n)}}n\le\frac{\sqrt k}n .
+\]
+Hence $\int p\,d\mu\to\int p\,d\lambda$ in $L^1$, and so in probability, for every trigonometric polynomial $p$. A
+continuous function $\varphi$ on $\mathbb T$ is within $\eta$ of a trigonometric polynomial $p$ in the supremum norm,
+for any $\eta>0$, and then $|\int\varphi\,d\mu-\int\varphi\,d\lambda|\le2\eta+|\int p\,d\mu-\int p\,d\lambda|$. So
+$\int\varphi\,d\mu\to\int\varphi\,d\lambda$ in probability.
+
+For $t\in[-\pi,\pi)$ let $\mathcal I_t=\{e^{i\psi}:-\pi\le\psi\le t\}$; then $\mathcal C_Z(t)/n=\mu(\mathcal I_t)$
+and $\lambda(\mathcal I_t)=(t+\pi)/(2\pi)$. The boundary of $\mathcal I_t$ in $\mathbb T$ has at most two points, so
+for every $\eta>0$ there are continuous functions $0\le\varphi_-\le\one_{\mathcal I_t}\le\varphi_+\le1$ on $\mathbb
+T$ with $\int(\varphi_+-\varphi_-)\,d\lambda\le\eta$ (for instance piecewise linear in the angle). Then
+\[
+\int\varphi_-\,d\mu-\int\varphi_-\,d\lambda-\eta\le\mu(\mathcal I_t)-\lambda(\mathcal I_t)
+\le\int\varphi_+\,d\mu-\int\varphi_+\,d\lambda+\eta,
+\]
+so $\mu(\mathcal I_t)\to\lambda(\mathcal I_t)$ in probability for each fixed $t$.
+
+Fix an integer $L\ge1$ and put $t_j=-\pi+2\pi j/L$ for $0\le j\le L$; set $\mu(\mathcal I_{t_L})=1$, so that
+$\mu(\mathcal I_{t_L})=\lambda(\mathcal I_{t_L})$. For $t\in[t_j,t_{j+1})$, monotonicity gives
+$\mu(\mathcal I_{t_j})\le\mu(\mathcal I_t)\le\mu(\mathcal I_{t_{j+1}})$, and $\lambda(\mathcal I_{t_{j+1}})-
+\lambda(\mathcal I_{t_j})=1/L$. Hence
+\[
+\delta(Z)\le\max_{0\le j<L}|\mu(\mathcal I_{t_j})-\lambda(\mathcal I_{t_j})|+\frac1L ,
+\]
+and $\Pp(\delta(Z)>2/L)\to0$. Since $L$ is arbitrary, $\delta(Z)\to0$ in probability.
+\end{proof}
+
+\begin{lemma}\label{lem:coupling}
+Let $V$ be a Haar-distributed random unitary on $H$, independent of $\pi$, and let $Z_1$ be a Haar-distributed random
+unitary on $H$, independent of $(\pi,V)$. There is a random unitary $Z$ on $H$, a measurable function of
+$(\pi,V,Z_1)$, which is Haar-distributed and satisfies
+\[
+\|V^*UV-Z\|\le2\pi\bigl(\delta(U)+\delta(Z_1)\bigr).
+\]
+In particular $\|V^*UV-Z\|\to0$ in probability.
+\end{lemma}
+
+\begin{proof}
+For each of the finitely many permutations $\pi$ fix a unitary $W_\pi$ on $H$ with $U=W_\pi\Delta_UW_\pi^*$; here
+$\Delta_U$ is written in a fixed orthonormal basis of $H$, and $W_\pi$ maps that basis to an orthonormal eigenbasis
+of $U$ ordered by eigenangle. Put $Y=V^*W_\pi$. For each fixed $\pi$, $V^*W_\pi$ is Haar-distributed, because the
+Haar measure is invariant under inversion and under right multiplication. So the conditional law of $Y$ given $\pi$
+is the Haar measure, $Y$ is Haar-distributed, and $Y$ is independent of $\pi$. Put $Z=Y\Delta_{Z_1}Y^*$, where
+$\Delta_{Z_1}$ is the diagonal matrix of ordered eigenvalues of $Z_1$, a measurable function of $Z_1$. Since $Z_1$ is
+independent of $(\pi,V)$, the matrices $Y$ and $\Delta_{Z_1}$ are independent.
+
+By~\cite[Proposition~6.1]{CM}, a Haar-distributed unitary can be written almost surely as $Y_1\Delta Y_1^*$ with $Y_1$
+Haar-distributed, $\Delta$ its diagonal matrix of ordered eigenvalues and $Y_1$ independent of $\Delta$. (There the
+arguments are ordered in $[-\pi,\pi)$, as here.) The pair $(Y,\Delta_{Z_1})$ has the same law as $(Y_1,\Delta)$, so
+$Z$ has the same law as $Y_1\Delta Y_1^*$, which is the Haar measure.
+
+Finally $V^*UV=Y\Delta_UY^*$ and $Z$ has the same eigenvalues as $Z_1$, so with $\theta_k$ and $\phi_k$ the ordered
+eigenangles of $U$ and $Z_1$,
+\[
+\|V^*UV-Z\|=\|\Delta_U-\Delta_{Z_1}\|=\max_k|e^{i\theta_k}-e^{i\phi_k}|\le\max_k|\theta_k-\phi_k|
+\le2\pi\bigl(\delta(U)+\delta(Z_1)\bigr)
+\]
+by Lemma~\ref{lem:grid} applied to $U$ and to $Z_1$. Lemmas~\ref{lem:discU} and~\ref{lem:discZ} give the last
+assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:positive}(i)]
+Let $C\ge1$ bound $\|A_N^i\|$ for all $N$ and $i$. Then $\|a_i\|=\lim_N\|A_N^i\|\le C$. Let $P$ be a $*$-polynomial
+in $x,y_1,\dots,y_q$. Conjugation by $V$ gives $P(U,VA_NV^*)=VP(V^*UV,A_N)V^*$, which has the same norm and
+normalized trace as $P(V^*UV,A_N)$. Let $Z$ be as in Lemma~\ref{lem:coupling}. By Lemma~\ref{lem:telescope}, applied
+to each monomial of $P$, there is a constant $C_P$ depending only on $P$ and $C$ such that
+\[
+\|P(V^*UV,A_N)-P(Z,A_N)\|\le C_P\|V^*UV-Z\| ,
+\]
+and the normalized traces differ by at most the same amount. The right side tends to $0$ in probability. Identify
+$H$ with $\mathbb C^n$ by a fixed orthonormal basis. Then $Z$ is an $n\times n$ unitary Haar matrix, $A_N$ is a
+deterministic tuple that converges strongly to $a$, and~\cite[Theorem~1.4]{CM} shows that $(Z,A_N)$ converges strongly
+to $(u,a)$ almost surely. The laws of $\|P(Z,A_N)\|$ and $\tr P(Z,A_N)$ do not depend on how the matrices for
+different $N$ are coupled, so this convergence also holds in probability. Hence $\|P(U,VA_NV^*)\|\to\|P(u,a)\|$ and
+$\tr P(U,VA_NV^*)\to\tau(P(u,a))$ in probability.
+\end{proof}
+
+Part~(ii) of Proposition~\ref{prop:positive} is the special case of the next lemma in which $\Omega_N$ contains all
+pairs. We also use the lemma in Section~\ref{sec:main}. For the rest of this section the notation of
+Proposition~\ref{prop:positive} is in force,
+and $\Pp_\pi$ denotes probability over $\pi$ alone.
+
+\begin{lemma}\label{lem:fix}
+For each $N$ let $\Omega_N$ be a measurable set of pairs $(V,\pi)$ with $\Pp((V,\pi)\in\Omega_N)\to1$, where $V$ is
+Haar-distributed and independent of $\pi$. There are deterministic unitaries $V_N$ on $H$ such that
+$\Pp_\pi((V_N,\pi)\in\Omega_N)\to1$ and $(U,V_NA_NV_N^*)$ converges strongly in probability to $(u,a)$.
+\end{lemma}
+
+\begin{proof}
+Let $P_1,P_2,\dots$ be an enumeration of the $*$-polynomials in $x,y_1,\dots,y_q$ whose coefficients lie in
+$\mathbb Q+i\mathbb Q$. For a unitary $V$ on $H$ and a permutation $\pi$ put
+\begin{multline*}
+D_N(V,\pi)=\sum_{k\ge1}2^{-k}\min\Bigl\{1,\bigl|\tr P_k(U,VA_NV^*)-\tau(P_k(u,a))\bigr|\\
++\bigl|\|P_k(U,VA_NV^*)\|-\|P_k(u,a)\|\bigr|\Bigr\}+\one_{\Omega_N^c}(V,\pi).
+\end{multline*}
+It is measurable and takes values in $[0,2]$. Let $V$ be Haar-distributed and independent of $\pi$. For each $k$, the
+$k$-th summand tends to $0$ in probability by part~(i), and it is bounded by $2^{-k}$, so its expectation tends to
+$0$. The summands with $k>k_0$ contribute at most $2^{-k_0}$, and $\Pp(\Omega_N^c)\to0$. Hence $\limsup_N\Ex
+D_N(V,\pi)\le2^{-k_0}$ for every $k_0$, that is, $\Ex D_N(V,\pi)\to0$.
+
+By Lemma~\ref{lem:average}, with $\Omega_1$ the unitary group of $H$ with the Haar measure and $\Omega_2$ the
+symmetric group, there is a unitary $V_N$ with $\Ex_\pi D_N(V_N,\pi)\le2\Ex D_N(V,\pi)$, where $\Ex_\pi$ is the
+expectation over $\pi$ alone. Then $\Pp_\pi((V_N,\pi)\notin\Omega_N)\le\Ex_\pi D_N(V_N,\pi)\to0$. For each $k$ and
+$0<\varepsilon<1$, Markov's inequality gives
+\begin{multline*}
+\Pp_\pi\Bigl(\bigl|\tr P_k(U,V_NA_NV_N^*)-\tau(P_k(u,a))\bigr|+\bigl|\|P_k(U,V_NA_NV_N^*)\|-\|P_k(u,a)\|\bigr|
+>\varepsilon\Bigr)\\
+\le\frac{2^k}{\varepsilon}\Ex_\pi D_N(V_N,\pi)\to0 .
+\end{multline*}
+This is the claim for $P=P_k$. Let $P$ be any $*$-polynomial, with monomials of degree at most $\ell$, and let
+$\eta>0$. There is $P_k$ with the same monomials whose coefficients differ from those of $P$ by at most $\eta$ in
+absolute value. Since all operators involved, and $u$ and $a$, have norm at most $C$, both $\|P(U,V_NA_NV_N^*)-
+P_k(U,V_NA_NV_N^*)\|$ and $\|P(u,a)-P_k(u,a)\|$ are at most $\eta\,M\,C^\ell$, where $M$ is the number of monomials
+of $P$. The normalized traces differ by at most the same amount. As $\eta$ is arbitrary, the claim holds for $P$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:positive}(ii)]
+Apply Lemma~\ref{lem:fix} with $\Omega_N$ the set of all pairs.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:main}
+
+Throughout this section $m$, $S$, $E$ and $d$ are as in Section~\ref{sec:intro}. Until the proof of
+Theorem~\ref{thm:main}, $N$ is large enough that $m\ge2$ and $d\ge1$. Fix an orthonormal basis of $H$, let $R_0$ be
+the span of its first $d$ vectors, and let
+$J_0:\mathbb C^d\to H$ be the isometry onto $R_0$ that maps the standard basis to these vectors. For a unitary $V$ on
+$H$ put
+\[
+J=VJ_0,\qquad R=VR_0V^*=JJ^*,
+\]
+so that $R$ is a subspace of dimension $d$ and $J$ is an isometry onto it. Let $B$ be the orthogonal projection onto
+$E+R$. Let $c_\pi=|S\cap\pi(S)|$ be the number of points of $S$ that $\pi$ maps into $S$; we call these points
+\emph{collisions}. Consider the conditions
+\begin{equation}\label{eq:blocks}
+\|RUR\|\le\frac14,\qquad\|ER\|\le\frac18,\qquad\|EUR\|\le\frac18,\qquad\|RUE\|\le\frac18 ,
+\end{equation}
+and let $\Omega_N$ be the set of pairs $(V,\pi)$ for which they hold. For the finitely many $N$ with $m<2$ or
+$d<1$ we let $\Omega_N$ be the set of all pairs.
+
+\begin{lemma}\label{lem:blocks}
+Let $V$ be a Haar-distributed random unitary on $H$, independent of $\pi$. Then $\Pp((V,\pi)\in\Omega_N)\to1$.
+\end{lemma}
+
+\begin{proof}
+First we rewrite the four norms. If $T$ is an operator from $\mathbb C^d$ to $H$, then $\|TJ^*\|=\|T\|$, because
+$\|TJ^*\|\le\|T\|$ and $\|T\|=\|TJ^*J\|\le\|TJ^*\|$. Similarly $\|JT'\|=\|T'\|$ for $T':H\to\mathbb C^d$, since $J$
+is an
+isometry. Hence $\|ER\|=\|EJ\|$ and $\|RUR\|=\|J^*UJ\|$. Next, $\|EUR\|=\|EUJ\|=\|U^*EUJ\|$, and $U^*EU$ is the
+projection onto $U^*E$. Also $\|RUE\|=\|J^*UE\|=\|EU^*J\|=\|UEU^*J\|$, and $UEU^*$ is the projection onto $UE$.
+
+\emph{The three cross blocks.} Fix $\pi$. Let $F$ be one of the subspaces $E$, $U^*E$, $UE$; it has dimension $m-1$
+and is determined by $\pi$. For unit vectors $x\in\mathbb C^d$ and $y\in F$ we have $\langle y,FJx\rangle=\langle
+y,Jx\rangle$, and $Jx=V(J_0x)$ is uniformly distributed on $\mathbb S(H)$ by Lemma~\ref{lem:tail}, since $V$ is
+independent of $\pi$. By Lemma~\ref{lem:tail} with $k=n$,
+\[
+\Pp\bigl(|\langle y,Jx\rangle|>1/12\bigm|\pi\bigr)\le e^{-(n-1)/144}.
+\]
+Take $1/8$-nets of $\mathbb S(\mathbb C^d)$ and of $\mathbb S(F)$ as in Lemma~\ref{lem:net}(a); together they have at
+most $17^{2(d+m-1)}$ pairs. If $|\langle y,Jx\rangle|\le1/12$ for all pairs, then $\|FJ\|\le\frac43\cdot\frac1{12}=
+\frac19$ by Lemma~\ref{lem:net}(b). So
+\[
+\Pp\bigl(\|FJ\|>1/9\bigm|\pi\bigr)\le17^{2(d+m-1)}e^{-(n-1)/144}.
+\]
+The logarithm of the right side is at most $2\log17\,(n/1024+\sqrt{n+1})-(n-1)/144$. Since $2\log17/1024<0.00554$
+and $1/144>0.00694$, it tends to $-\infty$. The bound does not depend on $\pi$, so each of the three cross norms is at
+most $1/9<1/8$ with probability tending to one.
+
+\emph{The block $RUR$.} We have $J^*UJ=J_0^*(V^*UV)J_0$. Let $Z$ be the Haar-distributed unitary of
+Lemma~\ref{lem:coupling}. Then $\|J^*UJ-J_0^*ZJ_0\|\le\|V^*UV-Z\|$. For unit vectors $x,y\in\mathbb C^d$,
+$\langle J_0y,ZJ_0x\rangle$ is the inner product of a fixed unit vector with a vector uniformly distributed on
+$\mathbb S(H)$, by Lemma~\ref{lem:tail}. With $1/8$-nets of $\mathbb S(\mathbb C^d)$ for $x$ and for $y$, at most
+$17^{4d}$ pairs, and threshold $1/8$, Lemma~\ref{lem:net}(b) gives
+\[
+\Pp\bigl(\|J_0^*ZJ_0\|>1/6\bigr)\le17^{4d}e^{-(n-1)/64}.
+\]
+The logarithm of the right side is at most $4\log17\,n/1024-(n-1)/64$; since $4\log17/1024<0.01108$ and
+$1/64=0.015625$, it tends to $-\infty$. Therefore
+\[
+\Pp(\|RUR\|>1/4)\le\Pp(\|J_0^*ZJ_0\|>1/6)+\Pp(\|V^*UV-Z\|>1/12)\to0
+\]
+by Lemma~\ref{lem:coupling}. The four conditions in~\eqref{eq:blocks} each fail with probability tending to $0$.
+\end{proof}
+
+The next two lemmas are deterministic. They hold for every $d$-dimensional subspace $R$ with an isometry $J$ onto it.
+
+\begin{lemma}\label{lem:low}
+Suppose that~\eqref{eq:blocks} holds and that $c_\pi=0$. Then $\|BUB\|\le3/7$.
+\end{lemma}
+
+\begin{proof}
+Let $\iota:E\to H$ be the inclusion, and let $W:E\oplus\mathbb C^d\to H$ be the map $W(v,x)=\iota v+Jx$. Its range
+is $E+R$. Its Gram operator is
+\[
+\Gamma=W^*W=\begin{pmatrix}I&\iota^*J\\J^*\iota&I\end{pmatrix}=I+K,\qquad
+K=\begin{pmatrix}0&\iota^*J\\J^*\iota&0\end{pmatrix}.
+\]
+The operator $K$ is self-adjoint and $K^2=\mathrm{diag}((\iota^*J)(\iota^*J)^*,(\iota^*J)^*(\iota^*J))$, so
+$\|K\|=\|\iota^*J\|=\|EJ\|=\|ER\|\le1/8$. Hence $\Gamma\ge\frac78I$. In particular $\Gamma$ is invertible and $W$ is
+injective. The operator $\widetilde W=W\Gamma^{-1/2}$ satisfies $\widetilde W^*\widetilde W=I$ and has the same range
+as $W$, so it is an isometry onto $E+R$, and $B=\widetilde W\widetilde W^*$. Therefore
+\[
+\|BUB\|=\|\widetilde W^*U\widetilde W\|=\|\Gamma^{-1/2}W^*UW\Gamma^{-1/2}\|\le\|\Gamma^{-1/2}\|^2\|W^*UW\|
+\le\frac87\|W^*UW\| .
+\]
+In block form,
+\[
+W^*UW=\begin{pmatrix}\iota^*U\iota&\iota^*UJ\\J^*U\iota&J^*UJ\end{pmatrix},
+\]
+with $\|\iota^*U\iota\|=\|EUE\|$, $\|\iota^*UJ\|=\|EUR\|$, $\|J^*U\iota\|=\|RUE\|$ and $\|J^*UJ\|=\|RUR\|$, by the
+identities at the start of the proof of Lemma~\ref{lem:blocks}. If $c_\pi=0$, then $U$ maps every vector supported on
+$S$ to a vector supported on $\pi(S)$, which is disjoint from $S$; so $UE\perp E$ and $EUE=0$. The operator
+$\bigl(\begin{smallmatrix}0&X\\Y&0\end{smallmatrix}\bigr)$ has norm $\max(\|X\|,\|Y\|)$, since its product with its
+adjoint is $\mathrm{diag}(XX^*,YY^*)$. Hence $\|W^*UW\|\le\|RUR\|+\max(\|EUR\|,\|RUE\|)\le\frac14+\frac18=\frac38$,
+and $\|BUB\|\le\frac87\cdot\frac38=\frac37$.
+\end{proof}
+
+\begin{lemma}\label{lem:high}
+If $c_\pi\ge1$, then $1-1/m\le\|BUB\|\le1$. If $c_\pi\ge2$, then $\|BUB\|=1$.
+\end{lemma}
+
+\begin{proof}
+The upper bound holds because $B$ and $U$ are contractions. Let $i\in S$ with $j=\pi(i)\in S$. Put
+$\kappa=(1-1/m)^{-1/2}$ and
+\[
+x=\kappa\bigl(e_i-\tfrac1m\one_S\bigr),\qquad y=\kappa\bigl(e_j-\tfrac1m\one_S\bigr).
+\]
+Both are unit vectors in $E\subseteq\ran B$, since $\|e_i-\frac1m\one_S\|^2=(1-\frac1m)^2+(m-1)\frac1{m^2}=1-\frac1m$.
+Also $Ux=\kappa(e_j-\frac1m\one_{\pi(S)})$. Since $j\in S$, $j\in\pi(S)$ and $|S\cap\pi(S)|=c_\pi$,
+\[
+\langle y,Ux\rangle=\kappa^2\Bigl(1-\frac1m-\frac1m+\frac{c_\pi}{m^2}\Bigr)
+\ge\frac{(1-1/m)^2}{1-1/m}=1-\frac1m .
+\]
+As $x,y\in\ran B$, $\langle y,BUBx\rangle=\langle y,Ux\rangle$, so $\|BUB\|\ge1-1/m$. If $c_\pi\ge2$, take two
+collisions $i_1\ne i_2$ in $S$ and put $x=(e_{i_1}-e_{i_2})/\sqrt2$. Then $x\in E$ and
+$Ux=(e_{\pi(i_1)}-e_{\pi(i_2)})/\sqrt2\in E$, so $\langle Ux,BUBx\rangle=\langle Ux,Ux\rangle=1$ and $\|BUB\|=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:collision}
+$\Pp(c_\pi=0)\to e^{-1}$ as $N\to\infty$.
+\end{lemma}
+
+\begin{proof}
+The set $\pi(S)$ is uniformly distributed among the $m$-element subsets of $[N]$. Hence, for $2m\le N$,
+\[
+\Pp(c_\pi=0)=\binom{N-m}m\Bigm/\binom Nm=\prod_{i=0}^{m-1}\frac{N-m-i}{N-i}=\prod_{i=0}^{m-1}(1-u_i),\qquad
+u_i=\frac m{N-i}.
+\]
+For $N\ge16$ we have $m\le\sqrt N\le N/4$, so $0\le u_i\le m/(N-m)\le2/\sqrt N\le1/2$. For $0\le u\le1/2$,
+$-u-u^2\le\log(1-u)\le-u$. Moreover $m^2/N\le\sum_iu_i\le m^2/(N-m)$ and $\sum_iu_i^2\le m\cdot4/N\le4/\sqrt N$.
+Since $(\sqrt N-1)^2<m^2\le N$, both $m^2/N$ and $m^2/(N-m)=(m^2/N)/(1-m/N)$ tend to $1$. So $\log\Pp(c_\pi=0)\to
+-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix the realization $(\cA,\tau,u,b)$ of Lemma~\ref{lem:model}. By the remarks on realizations
+in Section~\ref{sec:intro}, the limits $\tau(P(u,b))$ and $\|P(u,b)\|$ are the same for every
+realization as in the theorem. So it suffices to prove (a)--(c) for this one. All statements are asymptotic. For the
+finitely many $N$ with $m<2$ or $d<1$, $R_0$ and $J_0$ are defined in the same way (with $R_0=0$ if $d=0$), and
+$\Omega_N$ is the set of all pairs, as set above. By Lemma~\ref{lem:proj}, the fixed projections $R_0=R_{0,N}$
+converge strongly to $b$, since $d/n\to1/1024$. They are contractions. Lemma~\ref{lem:fix}, applied with $q=1$,
+$A_N=R_0$ and the sets $\Omega_N$ of~\eqref{eq:blocks}, which satisfy $\Pp(\Omega_N)\to1$ by
+Lemma~\ref{lem:blocks}, gives deterministic unitaries $V_N$. Put $R_N=V_NR_0V_N^*$ and $J=V_NJ_0$, and let $B_N$ be
+the projection onto $E+R_N$. Then $\Pp_\pi((V_N,\pi)\in\Omega_N)\to1$, that is, \eqref{eq:blocks} holds for $R_N$
+with probability tending to one, and $(U,R_N)$ converges strongly in probability to $(u,b)$. This is~(c).
+
+\emph{Ranks.} Since $R_N\subseteq\ran B_N$, we have $d\le\rank B_N\le d+m-1$. So $\rank B_N/n\to1/1024$, and
+$B_N-R_N$ is the projection onto $\ran B_N\ominus R_N$, of rank at most $m-1$.
+
+\emph{The two ranges.} For $m\ge2$ we have $1-1/m\ge1/2>3/7$. If $c_\pi\ge1$ then $X_N\ge1-1/m$ by
+Lemma~\ref{lem:high}. If $c_\pi=0$ and~\eqref{eq:blocks} holds, then $X_N\le3/7$ by Lemma~\ref{lem:low}. Hence
+\[
+\Pp(c_\pi=0)-\Pp_\pi((V_N,\pi)\notin\Omega_N)\le\Pp(X_N\le3/7)\le\Pp(c_\pi=0),
+\]
+\[
+\Pp(c_\pi\ge1)\le\Pp(X_N\ge1-1/m)\le\Pp(c_\pi\ge1)+\Pp_\pi((V_N,\pi)\notin\Omega_N).
+\]
+The event $\{c_\pi=0\}$ depends only on $\pi$, so Lemma~\ref{lem:collision} applies, and both limits follow.
+
+\emph{(a).} Let $w$ be a $*$-monomial in $x,y$ in which $y$ or $y^*$ occurs $\ell$ times. By Lemma~\ref{lem:telescope}
+with $C=1$, replacing each occurrence of $B_N$ by $R_N$ changes the trace by at most $\ell(m-1)$, because
+$\rank(B_N-R_N)\le m-1$ and $\|B_N-R_N\|\le1$. So $|\tr w(U,B_N)-\tr w(U,R_N)|\le\ell(m-1)/n\to0$ for every $\pi$. By
+linearity the same holds for every $*$-polynomial. By~(c), $\tr P(U,R_N)\to\tau(P(u,b))$ in probability, and~(a)
+follows.
+
+\emph{(b).} This is Lemma~\ref{lem:proj}, since $\rank B_N/n\to1/1024$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:nonconc}]
+By Theorem~\ref{thm:main}(c), applied to the polynomial $yxy$, $\|R_NUR_N\|\to\|bub\|$ in probability. By the
+proof of Theorem~\ref{thm:main}, $\|R_NUR_N\|\le1/4$ with probability tending to one. Hence $\|bub\|\le1/4$.
+
+Suppose that $X_N\to\gamma$ in probability for a constant $\gamma$. Then $\Pp(|X_N-\gamma|<1/8)\to1$. For $m\ge4$
+the sets $[0,3/7]$ and $[1-1/m,1]$ are at distance more than $1/4$, so $\gamma$ is within $1/8$ of at most one of
+them. But both events $\{X_N\le3/7\}$ and $\{X_N\ge1-1/m\}$ have probabilities with positive limits, by
+Theorem~\ref{thm:main}. This is a contradiction. If $(U,B_N)$ converged strongly to $(u,b)$, then $X_N$ would
+converge in probability to $\|bub\|$. The remaining statements are part of Theorem~\ref{thm:main} and its proof.
+\end{proof}
+
+\begin{remark}\label{rem:needblocks}
+The absence of collisions alone does not make $\|BUB\|$ small, so the estimates~\eqref{eq:blocks} are needed.
+Suppose $2m\le N$ and let $\pi$ be the product of the $m$ transpositions exchanging $i$ and $i+m$ for $i\in S$. Then
+$c_\pi=0$. A vector is fixed by $U$ exactly when it is constant on each orbit of $\pi$; there are $N-m$ orbits, so the
+fixed vectors of $U$ in $H$ form a space of dimension $n-m$. If $\rank B>m$, this space meets $\ran B$ in a unit
+vector $x$, and $\langle x,BUBx\rangle=\langle x,Ux\rangle=1$. So $\|BUB\|=1$, and~\eqref{eq:blocks} fails for this
+$\pi$.
+\end{remark}
+
+\begin{remark}\label{rem:poisson}
+Lemma~\ref{lem:high} shows that the upper range consists of two parts: $X_N\in[1-1/m,1]$ when $c_\pi=1$, and $X_N=1$
+when $c_\pi\ge2$. The proof of Lemma~\ref{lem:collision} also shows that the law of $c_\pi$ is close to the Poisson
+law with mean one at zero; we do not use the other values.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:rankone}}\label{sec:rankone}
+
+Throughout this section $N\ge4$, and $s$, $\Lambda$, $F$, $e$, $F'$ and $g$ are as in Theorem~\ref{thm:rankone}. Put
+$M=\{N-1,N\}$; since $s\le N/2\le N-2$, $M$ is disjoint from $\Lambda$. For $x\in\mathbb C^N$,
+\[
+Fx=\one_\Lambda x-\frac{\langle\one_\Lambda,x\rangle}s\,\one_\Lambda ,
+\]
+where $\one_\Lambda x$ is the coordinatewise product. So $F\one=0$, $e\perp\ran F$, $e\perp\one$, and $F'$ is an
+orthogonal projection of rank $s$ that annihilates $\one$; $F$ has rank $s-1$. Put
+\[
+\Lambda'=\pi(\Lambda),\qquad I=\Lambda\cap\Lambda',\qquad h=|I|,\qquad\sigma=1-h/s,\qquad f=Ue,
+\]
+\[
+G=UFU^*,\qquad G'=UF'U^*=G+ff^* .
+\]
+Then $G$ is the projection onto the vectors supported on $\Lambda'$ with coordinate sum zero, and $f=(e_{\pi(N-1)}-
+e_{\pi(N)})/\sqrt2$. We have $FUFU^*F=FGF$ and $F'UF'U^*F'=F'G'F'$. Let $L$ be the space of vectors supported on
+$I$ with coordinate sum zero. It is contained in $\ran F$ and in $\ran G$.
+
+\begin{lemma}\label{lem:hyper}
+$h/s\to1/2$ in probability.
+\end{lemma}
+
+\begin{proof}
+Write $h=\sum_{i\in\Lambda}\one[\pi(i)\in\Lambda]$. Then $\Ex h=s^2/N$. For distinct $i,j\in\Lambda$,
+$\Pp(\pi(i)\in\Lambda,\pi(j)\in\Lambda)=s(s-1)/(N(N-1))$. Hence
+\[
+\operatorname{Var}h=\frac{s^2}N+s(s-1)\frac{s(s-1)}{N(N-1)}-\frac{s^4}{N^2}\le\frac{s^2}N ,
+\]
+because $(s-1)^2/(N(N-1))\le s^2/N^2$, which is $(1-1/s)^2\le1-1/N$ and holds since $1/N\le1/s\le2/s-1/s^2$. So
+$\operatorname{Var}(h/s)\le1/N$, while $\Ex h/s=s/N\to1/2$. Chebyshev's inequality gives the claim.
+\end{proof}
+
+When $0<h<s$ put
+\[
+p=\frac{F\one_I}{\|F\one_I\|},\qquad q=\frac{G\one_I}{\|G\one_I\|}.
+\]
+The vector $F\one_I=\one_I-\frac hs\one_\Lambda$ equals $\sigma$ on $I$ and $-h/s$ on $\Lambda\setminus I$, so
+$\|F\one_I\|^2=h\sigma^2+(s-h)h^2/s^2=h\sigma(\sigma+h/s)=h\sigma$. In the same way $G\one_I=\one_I-\frac
+hs\one_{\Lambda'}$ and $\|G\one_I\|^2=h\sigma$.
+
+\begin{lemma}\label{lem:angles}
+Let $0<h<s$.
+\begin{enumerate}
+\item[(a)] A vector $w\in\ran F$ is orthogonal to $L$ if and only if it is constant on $I$. The space $\ran F\ominus
+L$ contains $p$, and $Gw=\sigma\langle p,w\rangle q$ for every $w\in\ran F\ominus L$.
+\item[(b)] $Fq=\sigma p$, and $FGF=L+\sigma^2pp^*$. In particular the eigenvalues of $FGF$ lie in $\{0,1,\sigma^2\}$.
+\end{enumerate}
+If $h=0$ then $FGF=0$, and if $h=s$ then $FGF=F$.
+\end{lemma}
+
+\begin{proof}
+(a) The vectors $e_i-e_j$ with $i,j\in I$ span $L$, so $w\perp L$ exactly when $w$ takes the same value at all
+points of $I$. The vector $p$ is in $\ran F$ and is constant on $I$. Let $w\in\ran F\ominus L$, with value $c$ on $I$.
+Since $w$ is supported on $\Lambda$ and $\Lambda\cap\Lambda'=I$, the coordinatewise product $\one_{\Lambda'}w$ equals
+$c\one_I$, and $\langle\one_{\Lambda'},w\rangle=ch$. So $Gw=c\one_I-\frac{ch}s\one_{\Lambda'}=cG\one_I$. Also
+$\langle F\one_I,w\rangle=\langle\one_I,w\rangle-\frac hs\langle\one_\Lambda,w\rangle=ch$, since $w$ has coordinate
+sum zero. Hence $c=\langle F\one_I,w\rangle/h$ and
+\[
+Gw=\frac{\|F\one_I\|\,\|G\one_I\|}h\langle p,w\rangle q=\sigma\langle p,w\rangle q .
+\]
+
+(b) The coordinatewise product $\one_\Lambda G\one_I=\one_I-\frac hs\one_I=\sigma\one_I$, and its coordinate sum is
+$\sigma h$, so $FG\one_I=\sigma(\one_I-\frac hs\one_\Lambda)=\sigma F\one_I$. Dividing by $\|G\one_I\|=\|F\one_I\|$
+gives $Fq=\sigma p$. On $L$ both $F$ and $G$ act as the identity, so $FGF=I$ there. On $\ran F\ominus L$, part~(a)
+gives $FGFw=FGw=\sigma\langle p,w\rangle Fq=\sigma^2\langle p,w\rangle p$. On $H\ominus\ran F$, $FGF=0$. This is
+$FGF=L+\sigma^2pp^*$.
+
+If $h=0$, then every $w\in\ran F$ is supported on $\Lambda$, which is disjoint from $\Lambda'$, so $Gw=0$ and
+$FGF=0$. If $h=s$, then $\Lambda'=\Lambda$, $G=F$ and $FGF=F$.
+\end{proof}
+
+\begin{proof}[Proof of the first limit in Theorem~\ref{thm:rankone}]
+By Lemma~\ref{lem:angles}, in all cases the eigenvalues of $FGF$ lie in $\{0,1,\sigma^2\}$. Since $g(0)=g(1)=0$, we
+get $\|g(FGF)\|\le|g(\sigma^2)|$. By Lemma~\ref{lem:hyper}, $\sigma\to1/2$ in probability, so
+$g(\sigma^2)\to g(1/4)=0$ in probability by continuity.
+\end{proof}
+
+For the second limit we use the events
+\[
+\mathcal G_N=\{1/4\le h/s\le3/4\}\cap\{\pi(M)\cap M=\varnothing\}.
+\]
+Since $\Pp(\pi(M)\cap M\ne\varnothing)\le\sum_{i,j\in M}\Pp(\pi(i)=j)=4/N$, Lemma~\ref{lem:hyper} gives
+$\Pp(\mathcal G_N)\to1$. On $\mathcal G_N$ we have $0<h<s$. Put
+\[
+\xi=Ff,\qquad\zeta=Ge,\qquad\xi'=\xi-\langle p,\xi\rangle p,\qquad\zeta'=\zeta-\langle q,\zeta\rangle q,
+\]
+\[
+\mathcal M_F=(\ran F\ominus L)\oplus\mathbb Ce,\qquad\mathcal M_G=(\ran G\ominus L)\oplus\mathbb Cf .
+\]
+The sums are orthogonal: $e\perp\ran F$, and $f=Ue\perp U\ran F=\ran G$. So $\ran F'=L\oplus\mathcal M_F$ and
+$\ran G'=L\oplus\mathcal M_G$.
+
+\begin{lemma}\label{lem:psi}
+On $\mathcal G_N$ the following hold.
+\begin{enumerate}
+\item[(a)] $G'$ maps $\mathcal M_F$ into $\mathcal M_G$. Let $\Psi:\mathcal M_F\to\mathcal M_G$ be the restriction.
+Then $F'G'F'$ is the identity on $L$, equals $\Psi^*\Psi$ on $\mathcal M_F$, and is $0$ on $H\ominus\ran F'$.
+\item[(b)] $\xi,\xi'\in\ran F\ominus L$ and $\zeta,\zeta'\in\ran G\ominus L$, and
+\[
+\Psi=\sigma qp^*+f\xi^*+\zeta e^* .
+\]
+\item[(c)] Let $\Psi_0=\sigma qp^*+f\xi'^*+\zeta'e^*$. Then $\|\Psi-\Psi_0\|\le8/\sqrt s$, and the eigenvalues of
+$\Psi_0^*\Psi_0$, with multiplicity, are $\sigma^2$, $\|\xi'\|^2$, $\|\zeta'\|^2$ and zeros.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $l\in L$ and $v\in\mathcal M_F$, $\langle l,G'v\rangle=\langle G'l,v\rangle=\langle l,v\rangle=0$, since
+$l\in\ran G'$. So $G'v\in\ran G'\ominus L=\mathcal M_G$. For $v\in L$, $F'G'F'v=F'v=v$. For $v,v'\in\mathcal M_F$,
+$\langle v',F'G'F'v\rangle=\langle G'v',G'v\rangle=\langle\Psi v',\Psi v\rangle$, and $F'G'F'v\in\ran F'$ is
+orthogonal to $L$ by the same computation; so $F'G'F'=\Psi^*\Psi$ on $\mathcal M_F$. On $H\ominus\ran F'$,
+$F'G'F'=0$.
+
+(b) The supports of $e$ and $f$ are $M$ and $\pi(M)$. Both are disjoint from $I$, because $M\cap\Lambda=\varnothing$
+and $\pi(M)\cap\Lambda'=\pi(M\cap\Lambda)=\varnothing$. Since $L$ consists of vectors supported on $I$, $e$ and $f$
+are orthogonal to $L$. For $l\in L$,
+$\langle l,\xi\rangle=\langle Fl,f\rangle=\langle l,f\rangle=0$, so $\xi\in\ran F\ominus L$; similarly
+$\zeta\in\ran G\ominus L$. As $p\in\ran F\ominus L$ and $q\in\ran G\ominus L$, also $\xi'$ and $\zeta'$ lie in these
+spaces. Let $v=w+\beta e$ with $w\in\ran F\ominus L$ and $\beta\in\mathbb C$. Then
+\[
+G'v=Gw+\langle f,w\rangle f+\beta Ge+\beta\langle f,e\rangle f .
+\]
+By Lemma~\ref{lem:angles}(a), $Gw=\sigma\langle p,w\rangle q$. Since $w\in\ran F$, $\langle f,w\rangle=\langle
+Ff,w\rangle=\langle\xi,w\rangle$. On $\mathcal G_N$ the supports $M$ and $\pi(M)$ are disjoint, so $\langle
+f,e\rangle=0$. Finally $\langle p,e\rangle=\langle\xi,e\rangle=0$ and $\langle e,w\rangle=0$, because $e\perp\ran F$.
+Hence $\Psi v=\sigma\langle p,v\rangle q+\langle\xi,v\rangle f+\langle e,v\rangle\zeta$, which is the formula.
+
+(c) Writing $\xi=\langle p,\xi\rangle p+\xi'$ and $\zeta=\langle q,\zeta\rangle q+\zeta'$,
+\[
+\Psi-\Psi_0=\overline{\langle p,\xi\rangle}\,fp^*+\langle q,\zeta\rangle\,qe^* ,
+\]
+so $\|\Psi-\Psi_0\|\le|\langle p,\xi\rangle|+|\langle q,\zeta\rangle|$. Now $\langle p,\xi\rangle=\langle
+Fp,f\rangle=\langle p,f\rangle$. The vector $f$ has two nonzero coordinates, each of modulus $1/\sqrt2$, and every
+coordinate of $p$ has modulus at most $\max(\sigma,h/s)/\sqrt{h\sigma}\le1/\sqrt{h\sigma}$. On $\mathcal G_N$,
+$h\sigma=s\cdot\frac hs(1-\frac hs)\ge\frac{3s}{16}$. So $|\langle p,\xi\rangle|\le\sqrt2\cdot4/\sqrt{3s}<4/\sqrt s$.
+In the same way $\langle q,\zeta\rangle=\langle q,e\rangle$ and $|\langle q,\zeta\rangle|<4/\sqrt s$.
+
+The vectors $p$, $e$, $\xi'$ are pairwise orthogonal: $\xi'\perp p$ by construction, and $e\perp\ran F$, which
+contains $p$ and $\xi'$. The vectors $q$, $f$, $\zeta'$ are pairwise orthogonal for the same reasons, with $\ran G$
+in place of $\ran F$. Hence
+\[
+\Psi_0^*\Psi_0=\sigma^2pp^*+\xi'\xi'^*\,\|f\|^2+\|\zeta'\|^2ee^*=\sigma^2pp^*+\xi'\xi'^*+\|\zeta'\|^2ee^* ,
+\]
+since the cross terms vanish. This operator is diagonal in an orthonormal basis of $\mathcal M_F$ that contains $p$,
+$e$ and, if $\xi'\ne0$, $\xi'/\|\xi'\|$; its eigenvalues are $\sigma^2$, $\|\xi'\|^2$, $\|\zeta'\|^2$ and zeros.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+Let $k_1=|\pi(M)\cap\Lambda|$ and $k_2=|\pi^{-1}(M)\cap\Lambda|$. Then $\|\xi\|^2$ and $\|\zeta\|^2$ equal $0$,
+$(1-1/s)/2$ or $1$ according as $k_1$, respectively $k_2$, equals $0$, $1$ or $2$. Moreover, with
+$\mathcal S_N=\{k_1=1\}\cup\{k_2=1\}$, $\Pp(\mathcal S_N)\to3/4$.
+\end{lemma}
+
+\begin{proof}
+Let $f=(e_{u_1}-e_{u_2})/\sqrt2$ with $u_1=\pi(N-1)$, $u_2=\pi(N)$. By the formula for $F$,
+$\|Ff\|^2=\|\one_\Lambda f\|^2-|\langle\one_\Lambda,f\rangle|^2/s$. If $k_1=0$ this is $0$. If $k_1=1$ it is
+$\frac12-\frac1{2s}$. If $k_1=2$ it is $1-0=1$. For $\zeta$, note $\|Ge\|=\|UFU^*e\|=\|FU^*e\|$ and
+$U^*e=(e_{\pi^{-1}(N-1)}-e_{\pi^{-1}(N)})/\sqrt2$; the same computation applies with $k_2$.
+
+Let $\mathcal C_N=\{\pi(M)\cap M=\varnothing\}$. Let $(u_1,u_2)$ and $(w_1,w_2)$ be two ordered pairs of distinct
+elements of $[N]\setminus M$. The conditions $\pi(N-1)=u_1$, $\pi(N)=u_2$, $\pi(w_1)=N-1$, $\pi(w_2)=N$ prescribe
+the values of $\pi$ at the four distinct points $N-1,N,w_1,w_2$, and these values $u_1,u_2,N-1,N$ are distinct. This
+holds also when some $u_i$ equals some $w_j$. So exactly $(N-4)!$ permutations satisfy them. Every
+$\pi\in\mathcal C_N$ satisfies such conditions for exactly one choice of the two pairs, since on $\mathcal C_N$ both
+$\pi(M)$ and $\pi^{-1}(M)$ lie in $[N]\setminus M$. Therefore, conditionally on $\mathcal C_N$, the pairs
+$(\pi(N-1),\pi(N))$ and $(\pi^{-1}(N-1),\pi^{-1}(N))$ are independent, and each is uniform among the
+$(N-2)(N-3)$ ordered pairs of distinct elements of $[N]\setminus M$. Since $\Lambda\subseteq[N]\setminus M$, each of
+the events $\{k_1=1\}$, $\{k_2=1\}$ has conditional probability
+\[
+r_N=\frac{2s(N-2-s)}{(N-2)(N-3)}\longrightarrow\frac12 ,
+\]
+and $\Pp(\mathcal S_N\mid\mathcal C_N)=1-(1-r_N)^2\to3/4$. Since $\Pp(\mathcal C_N)\ge1-4/N$, $\Pp(\mathcal S_N)\to
+3/4$.
+\end{proof}
+
+\begin{proof}[Proof of the second limit in Theorem~\ref{thm:rankone}]
+Work on $\mathcal G_N$. By Lemma~\ref{lem:psi}(a), and since $g(0)=g(1)=0$,
+\[
+\|g(F'G'F')\|=\max\{|g(t)|:t\text{ an eigenvalue of }\Psi^*\Psi\}=\max_k|g(s_k(\Psi)^2)| ,
+\]
+where $s_1(\Psi)\ge s_2(\Psi)\ge\dots$ are the singular values of $\Psi$, listed $\dim\mathcal M_F$ times with zeros.
+The same identity holds for $\Psi_0$ in place of $\Psi$. For operators $X,Y$ between the same spaces,
+$|s_k(X)-s_k(Y)|\le\|X-Y\|$: indeed $s_k(X)=\max_{\dim\mathcal V=k}\min_{v\in\mathbb S(\mathcal V)}\|Xv\|$, and
+$\|Xv\|\le\|Yv\|+\|X-Y\|$. All singular values of $\Psi$ and $\Psi_0$ lie in $[0,1]$: $\Psi$ is a restriction of a
+projection, and $\sigma$, $\|\xi'\|\le\|f\|$ and $\|\zeta'\|\le\|e\|$ are at most $1$. Let $c_g$ be the Lipschitz
+constant of $t\mapsto g(t^2)$ on $[0,1]$. By Lemma~\ref{lem:psi}(c),
+\[
+\Bigl|\|g(F'G'F')\|-\max\bigl(|g(\sigma^2)|,|g(\|\xi'\|^2)|,|g(\|\zeta'\|^2)|\bigr)\Bigr|\le\frac{8c_g}{\sqrt s}.
+\]
+Also $\bigl|\|\xi\|-\|\xi'\|\bigr|\le|\langle p,\xi\rangle|<4/\sqrt s$, and the same for $\zeta$. Hence, on
+$\mathcal G_N$,
+\[
+\Bigl|\|g(F'G'F')\|-\max\bigl(|g(\sigma^2)|,|g(\|\xi\|^2)|,|g(\|\zeta\|^2)|\bigr)\Bigr|\le\frac{12c_g}{\sqrt s}.
+\]
+By Lemma~\ref{lem:split}, $\max(|g(\|\xi\|^2)|,|g(\|\zeta\|^2)|)$ equals $|g((1-1/s)/2)|\,\one_{\mathcal S_N}$,
+because $g(0)=g(1)=0$. Here $g((1-1/s)/2)\to g(1/2)=16\cdot\frac12\cdot\frac12\cdot\frac14=1$. Also
+$|g(\sigma^2)|\to0$ in probability, as in the proof of the first limit. Since $\Pp(\mathcal G_N)\to1$, we conclude
+that $\|g(F'G'F')\|-\one_{\mathcal S_N}\to0$ in probability. By Lemma~\ref{lem:split}, $\one_{\mathcal S_N}$
+converges in distribution to $\mathrm{Bernoulli}(3/4)$, and therefore so does $\|g(F'G'F')\|$.
+\end{proof}
+
+\begin{proof}[Proof of the remaining statements of Theorem~\ref{thm:rankone}]
+The ranks of $F_N$ and $F'_N$ are $s-1$ and $s$, and $s/n\to1/2$, so both converge strongly to a projection of trace
+$1/2$ by Lemma~\ref{lem:proj}. Let $P=\sum_wc_ww$ be a $*$-polynomial in $x,y$, and let $\ell_w$ be the number of
+occurrences of $y$ or $y^*$ in the monomial $w$. Since $F'_N-F_N=ee^*$ has rank one and norm one,
+Lemma~\ref{lem:telescope} with $C=1$ gives $|\Tr w(U,F'_N)-\Tr w(U,F_N)|\le\ell_w$. So the claim holds with
+$C_P=\sum_w|c_w|\ell_w$.
+\end{proof}
+
+\begin{remark}
+On $\mathcal G_N$ the polynomial norm $\|g(F'G'F')\|$ is determined, up to $O(s^{-1/2})$, by three numbers: the
+principal value $\sigma$ and the lengths of $Ff$ and $Ge$. The polynomial $g$ vanishes at $0$, $1$ and at the limit
+$1/4$ of $\sigma^2$, and equals $1$ at $1/2$. At finite $N$ the norm may exceed $1$, because $g$ exceeds $1$ on
+part of
+$(1/2,1)$.
+\end{remark}
+
+\section*{Code and data availability}
+The paper uses no data. The scripts \texttt{check\_projection.py} and \texttt{check\_rank\_one.py} are in the
+repository \url{https://github.com/yspennstate/permutation-norm-two-ranges}; they need Python~3 with NumPy.
+
+The first script fixes one projection $B$ of the form of Section~\ref{sec:main} for each of $N=1024$, $2048$ and
+$4096$; at $N=1024$ it uses a dense part of dimension $1$ instead of $d=0$. It samples uniform permutations and
+computes $\|BUB\|$ in an orthonormal basis of $\ran B$ that contains a basis of $E$. It checks the bounds of
+Lemma~\ref{lem:high} on every sample. It prints the frequencies of $c_\pi=0$, $c_\pi=1$ and $c_\pi\ge2$, with the
+range
+of $\|BUB\|$ in each class and the largest value of $\|RUR\|$. These computations illustrate
+Lemmas~\ref{lem:high} and~\ref{lem:collision}. They do not test Lemma~\ref{lem:blocks}: the dense parts have
+dimension $1$, $1$ and $3$, far from the regime $d\approx n/1024$. Moreover, Theorem~\ref{thm:main} is asymptotic.
+With the constants of Lemma~\ref{lem:blocks}, the bound $17^{2(d+m-1)}e^{-(n-1)/144}$ for the cross blocks drops
+below $1$ only for $n$ larger than about $1.6\cdot10^7$. The bound for $RUR$ also involves the coupling error of
+Lemma~\ref{lem:coupling}, for which we give no rate.
+
+The second script samples uniform permutations for $N=96$, $1024$, $8192$ and $65536$. It computes
+$\|g(F'UF'U^*F')\|$ from a $3\times3$ matrix given by the formula of Lemma~\ref{lem:psi}(b), with the term
+$\langle f,e\rangle fe^*$ added when the supports of $e$ and $f$ meet. It compares the result with a dense
+computation for $N=96$, and prints the frequency of the event $\mathcal S_N$ of Lemma~\ref{lem:split} with the norms
+in each class.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. On 2 December 2026 Codex
+agents (OpenAI, model gpt-6.2-astra), working on a list of open problems, proposed Theorems~\ref{thm:main}
+and~\ref{thm:rankone}, Corollary~\ref{cor:nonconc} and Proposition~\ref{prop:positive} with their proofs and
+numerical checks. On 3 December 2026
+other AI agents, one of them a Claude agent (Anthropic), audited these arguments against~\cite{vH} and the cited sources, with
+independent numerical checks, and found no error. In December 2026 Claude Opus~5.5 agents
+(Anthropic), working in Claude Code, re-derived the arguments against the sources, wrote the proofs out in full and
+wrote the paper. An AI referee (Claude Opus~5.5, working in Claude Code) then read the paper and, later, the
+revision. The problem is stated as open by van Handel~\cite[Section~6.8]{vH}. The joint strong convergence
+of Haar unitary
+and deterministic matrices, on which Proposition~\ref{prop:positive} and part~(c) of Theorem~\ref{thm:main} rest, is
+due to Collins and Male~\cite[Theorem~1.4]{CM}, who also give the eigenvalue decomposition of Haar unitaries used in
+Lemma~\ref{lem:coupling}~\cite[Proposition~6.1]{CM}; it extends Male's theorem for Gaussian matrices~\cite{Ma}.
+The strong convergence of random permutation matrices is due to Bordenave and Collins~\cite{BC}. The trace identity
+for Haar unitaries in Lemma~\ref{lem:discZ} is due to Diaconis and
+Evans~\cite[Theorem~2.1(b)]{DE}. The obstruction from diagonal matrices is Neagu's~\cite[Section~1]{Ne}, and freeness
+over the diagonal is due to Au, C\'ebron, Dahlqvist, Gabriel and Male~\cite{ACDGM}. Theorems~\ref{thm:main}
+and~\ref{thm:rankone} are, as far as we know, new; Proposition~\ref{prop:positive} is a direct consequence
+of~\cite[Theorem~1.4]{CM}. The author chose the line of problems and directed the work, and is responsible for every
+mathematical claim in the paper, for any remaining error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\begin{center}
+\begin{tabular}{p{0.24\linewidth}p{0.68\linewidth}}
+\toprule
+$N$, $[N]$, $e_i$, $\one$, $\one_A$ & dimension, $\{1,\dots,N\}$, standard basis, constant vector, indicator vector
+of $A$\\
+$H$, $n$ & $\one^\perp\subseteq\mathbb C^N$ and its dimension $N-1$\\
+$\pi$, $U$ & uniform random permutation and its permutation matrix, $Ue_i=e_{\pi(i)}$\\
+$\|\cdot\|$, $\Tr$, $\tr$ & operator norm, trace, normalized trace $\frac1n\Tr$ on $H$\\
+$xy^*$, $\ran$, $\mathbb S(K)$ & rank-one operator $v\mapsto\langle y,v\rangle x$, range, unit sphere of $K$\\
+$(\cA,\tau)$, $u$, $a$, $b$ & $C^*$-probability space, Haar unitary, limit tuple, projection of trace $1/1024$\\
+$P$, $w$ & $*$-polynomial, $*$-monomial\\
+$\Pp$, $\Pp_\pi$, $\Ex$, $\Ex_\pi$ & probability and expectation; over $\pi$ alone\\
+$\mathbb G$, $\gamma_1$, $\gamma_2$, $1_{\mathbb G}$, $\lambda_{\mathbb G}$ & $\mathbb Z*\mathbb Z_{1024}$, its
+generators and identity, left regular representation (Lemma~\ref{lem:model})\\
+$m$, $S$, $E$, $d$ & $\lfloor\sqrt N\rfloor$, $\{1,\dots,m\}$, centered vectors on $S$, $\lfloor n/1024\rfloor$\\
+$R_0$, $J_0$, $V$, $J$, $R$ & reference subspace of dimension $d$, its isometry, unitary, $VJ_0$, $VR_0V^*$\\
+$B$, $B_N$, $R_N$, $V_N$, $X_N$ & projection onto $E+R$; the chosen deterministic objects; $\|B_NUB_N\|$\\
+$c_\pi$, $\Omega_N$ & number of collisions $|S\cap\pi(S)|$, event~\eqref{eq:blocks}\\
+$W$, $\iota$, $\Gamma$, $K$ & map $E\oplus\mathbb C^d\to H$, inclusion of $E$, Gram operator $I+K$\\
+$\theta_k$, $\phi_k$, $\Delta_X$, $\mathcal C_X$, $\delta(X)$ & ordered eigenangles, diagonal of ordered
+eigenvalues, counting function, discrepancy\\
+$\vartheta_k$, $K_\pi$, $\mu$, $\lambda$ & grid $-\pi+2\pi k/n$, number of cycles, empirical and uniform measures
+on $\mathbb T$\\
+$Z$, $Z_1$, $W_\pi$, $Y$ & Haar unitaries of the coupling, eigenbasis of $U$, $V^*W_\pi$\\
+$D_N$, $P_k$ & discrepancy function and enumeration of rational $*$-polynomials (Lemma~\ref{lem:fix})\\
+$s$, $\Lambda$, $\Lambda'$, $I$, $h$, $\sigma$ & $\lfloor N/2\rfloor$, $\{1,\dots,s\}$, $\pi(\Lambda)$,
+$\Lambda\cap\Lambda'$, $|I|$, $1-h/s$\\
+$F$, $F'$, $G$, $G'$, $e$, $f$, $M$ & centered projection on $\Lambda$, $F+ee^*$, $UFU^*$, $UF'U^*$,
+$(e_{N-1}-e_N)/\sqrt2$, $Ue$, $\{N-1,N\}$\\
+$g$, $L$, $p$, $q$ & $16t(1-t)(t-1/4)$, centered vectors on $I$, normalized $F\one_I$ and $G\one_I$\\
+$\xi$, $\zeta$, $\xi'$, $\zeta'$ & $Ff$, $Ge$, and their components orthogonal to $p$, $q$\\
+$\mathcal M_F$, $\mathcal M_G$, $\Psi$, $\Psi_0$ & complements of $L$ in $\ran F'$, $\ran G'$; restriction of $G'$;
+its approximation\\
+$\mathcal G_N$, $\mathcal C_N$, $\mathcal S_N$, $k_1$, $k_2$, $r_N$ & good event, disjoint supports, split event,
+split counts, split probability\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{ACDGM} B.~Au, G.~C\'ebron, A.~Dahlqvist, F.~Gabriel and C.~Male, \emph{Large permutation invariant random
+matrices are asymptotically free over the diagonal}, \arxiv{1805.07045}; published as \emph{Freeness over the
+diagonal for large random matrices}, Ann. Probab. \textbf{49} (2021), 157--179.
+\bibitem{BC} C.~Bordenave and B.~Collins, \emph{Eigenvalues of random lifts and polynomials of random permutation
+matrices}, Ann. of Math. (2) \textbf{190} (2019), 811--875.
+\bibitem{CM} B.~Collins and C.~Male, \emph{The strong asymptotic freeness of Haar and deterministic matrices}, Ann.
+Sci. \'Ec. Norm. Sup\'er. (4) \textbf{47} (2014), 147--163, \arxiv{1105.4345}.
+\bibitem{DE} P.~Diaconis and S.~N.~Evans, \emph{Linear functionals of eigenvalues of random matrices}, Technical
+Report 577, Department of Statistics, University of California, Berkeley,
+\url{https://statistics.berkeley.edu/sites/default/files/tech-reports/577.pdf}.
+\bibitem{LW} B.~Lovitz and P.~Wu, \emph{Superadditivity of classical communication over quantum channels via random
+and deterministic permutations}, \arxiv{2608.25961}, version~2, 2026.
+\bibitem{Ma} C.~Male, \emph{The norm of polynomials in large random and deterministic matrices}, Probab. Theory
+Related Fields \textbf{154} (2012), 477--532. With an appendix by Dimitri Shlyakhtenko.
+\bibitem{Ne} M.~Neagu, \emph{Asymptotic freeness of random permutation matrices from Gaussian matrices},
+\arxiv{math/0410028}.
+\bibitem{Sh} Y.~Shmalo, \emph{Exact free norm bounds fail for permutation matrices at degree one}, preprint, 2026;
+code at \url{https://github.com/yspennstate/permutation-degree-one-obstruction}.
+\bibitem{Ti} S.~Timhadjelt, \emph{Spectral gap of a convex combination of a random permutation and a deterministic
+matrix}, Electron. J. Probab. (2026), \href{https://doi.org/10.1214/26-EJP1510}{doi:10.1214/26-EJP1510},
+\arxiv{2310.16434}.
+\bibitem{vH} R.~van Handel, \emph{The strong convergence phenomenon}, \arxiv{2507.00346}, version~2, 2026.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
