@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+DOI: https://doi.org/10.5281/zenodo.24845720
+
 Van Handel notes that a counterpart, for random permutation matrices, of the theorems of Male and of Collins and Male
 on the joint strong convergence of random and deterministic matrices remains open. Let U be a uniformly random N x N
 permutation matrix acting on the orthogonal complement of the constant vector. The paper constructs deterministic
